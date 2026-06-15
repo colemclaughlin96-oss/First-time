@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multi-Brain Dungeon Command Center</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Multi-Agent Visual Orchestration</p>
+          <h1>AI Leader + Five Specialist Brains</h1>
+          <p class="hero-copy">
+            A live command center where a leader AI decomposes a mission, routes work
+            to expert agents, tracks shared memory, and pushes every output through a
+            critic before synthesis.
+          </p>
+        </div>
+        <div class="leader-card" aria-label="Leader status">
+          <span class="leader-badge">Leader Brain</span>
+          <strong id="leaderStatus">Waiting for mission</strong>
+          <small id="leaderSubstatus">Dispatch a goal to wake the dungeon.</small>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="mission-panel" aria-labelledby="mission-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Mission Control</p>
+              <h2 id="mission-title">Send a goal to the leader</h2>
+            </div>
+            <span class="system-state" id="systemState">Idle</span>
+          </div>
+          <label for="missionInput">Business objective</label>
+          <textarea id="missionInput" rows="5">Build a GoHighLevel multi-agent sales system that qualifies leads, follows up, books appointments, and shows each AI brain working inside a visual dungeon.</textarea>
+          <div class="button-row">
+            <button id="dispatchButton">Dispatch Mission</button>
+            <button id="sampleButton" class="secondary">Load Sample</button>
+            <button id="pauseButton" class="secondary" disabled>Pause</button>
+            <button id="resetButton" class="ghost">Reset</button>
+          </div>
+          <div class="metrics-grid">
+            <div>
+              <span id="activeAgents">0</span>
+              <small>active agents</small>
+            </div>
+            <div>
+              <span id="completedTasks">0</span>
+              <small>tasks complete</small>
+            </div>
+            <div>
+              <span id="qualityScore">--</span>
+              <small>quality score</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="dungeon-panel" aria-labelledby="dungeon-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Live Visual Layer</p>
+              <h2 id="dungeon-title">Dungeon Map</h2>
+            </div>
+            <span id="clock" class="system-state">00:00</span>
+          </div>
+          <div class="dungeon-map" id="dungeonMap" aria-live="polite">
+            <div class="room command-room">
+              <span>Command Tower</span>
+              <small>leader routing</small>
+            </div>
+            <div class="room library-room">
+              <span>Insight Library</span>
+              <small>research</small>
+            </div>
+            <div class="room war-room">
+              <span>War Room</span>
+              <small>strategy</small>
+            </div>
+            <div class="room scribe-room">
+              <span>Scriptorium</span>
+              <small>copy</small>
+            </div>
+            <div class="room forge-room">
+              <span>Automation Forge</span>
+              <small>systems</small>
+            </div>
+            <div class="room gate-room">
+              <span>Quality Gate</span>
+              <small>critic</small>
+            </div>
+            <div class="room tavern-room">
+              <span>Tavern</span>
+              <small>done / idle</small>
+            </div>
+            <div id="agentLayer" class="agent-layer"></div>
+          </div>
+        </section>
+
+        <section class="agents-panel" aria-labelledby="agents-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Specialist Brains</p>
+              <h2 id="agents-title">Agent Roster</h2>
+            </div>
+          </div>
+          <div id="agentCards" class="agent-cards"></div>
+        </section>
+
+        <section class="workflow-panel" aria-labelledby="workflow-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Handoffs</p>
+              <h2 id="workflow-title">Mission Timeline</h2>
+            </div>
+          </div>
+          <ol id="timeline" class="timeline"></ol>
+        </section>
+
+        <section class="memory-panel" aria-labelledby="memory-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Shared State</p>
+              <h2 id="memory-title">Memory Board</h2>
+            </div>
+          </div>
+          <div id="memoryBoard" class="memory-board">
+            <p>No mission dispatched yet.</p>
+          </div>
+        </section>
+
+        <section class="output-panel" aria-labelledby="output-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Structured Output</p>
+              <h2 id="output-title">Final System Plan</h2>
+            </div>
+          </div>
+          <pre id="jsonOutput">{
+  "status": "idle",
+  "message": "Dispatch a mission to generate a multi-agent plan."
+}</pre>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

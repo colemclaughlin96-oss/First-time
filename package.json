@@ -1,0 +1,12 @@
+{
+  "name": "multi-agent-dungeon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A visual multi-brain AI command center with a leader orchestrator and specialist agents.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173",
+    "test": "node tests/smoke-test.mjs"
+  }
+}
